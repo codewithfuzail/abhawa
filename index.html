@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আজকের আবহাওয়া | আগামীকালের আবহাওয়া — বাংলাদেশের ৬৪ জেলা</title>
-<meta name="description" content="আজকের আবহাওয়া ও আগামীকালের আবহাওয়া জানুন বাংলাদেশের ৬৪ জেলার জন্য। তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাসের গতি, ঘণ্টায় ঘণ্টায় ও ৭ দিনের আবহাওয়ার পূর্বাভাস।">
+<title>আজকের আবহাওয়া | আগামীকালের আবহাওয়া — ৬৪ জেলা ও ৪৯৭ থানা</title>
+<meta name="description" content="আজকের আবহাওয়া ও আগামীকালের আবহাওয়া জানুন বাংলাদেশের ৬৪ জেলা ও ৪৯৭ থানা/উপজেলার জন্য। তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাসের গতি, ঘণ্টায় ঘণ্টায় ও ৭ দিনের আবহাওয়ার পূর্বাভাস।">
 <meta name="keywords" content="আজকের আবহাওয়া, আগামীকালের আবহাওয়া, আবহাওয়া, বাংলাদেশ আবহাওয়া, ঢাকার আবহাওয়া, বগুড়ার আবহাওয়া, বৃষ্টি, তাপমাত্রা">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -43,6 +43,22 @@ header p{color:var(--muted);margin-top:4px;font-size:15px}
 .locate-msg{display:none;background:rgba(255,209,102,.18);border:1px solid rgba(255,209,102,.55);color:#fff;border-radius:14px;padding:12px 14px;margin:2px 0 10px;font-size:15px;line-height:1.6}
 .locate-msg.show{display:block}
 .locate-msg.ok{background:rgba(127,212,255,.18);border-color:rgba(127,212,255,.55)}
+.locate-msg .big-btn{display:block;width:100%;margin-top:10px;padding:13px 16px;border:none;border-radius:14px;font-size:16px;font-family:inherit;font-weight:800;background:var(--accent);color:#4a3200;cursor:pointer}
+.search-wrap{position:relative;margin:0 0 10px}
+.search-wrap input{width:100%;padding:13px 14px;border:none;border-radius:14px;font-size:16px;font-family:inherit;background:rgba(255,255,255,.95);color:#123;outline:none}
+.search-results{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.28);z-index:20}
+.search-results.show{display:block}
+.search-results button{display:block;width:100%;text-align:left;padding:12px 14px;border:none;border-bottom:1px solid #e8eef2;background:#fff;color:#123;font-family:inherit;font-size:16px;cursor:pointer}
+.search-results button:last-child{border-bottom:none}
+.search-results button:active{background:#eaf4fb}
+.search-results .none{padding:12px 14px;color:#567;font-size:15px}
+.mascot{margin-left:auto;text-align:center;flex:0 0 auto}
+.mascot-face{font-size:64px;line-height:1.15;animation:floaty 2.2s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.mascot.shake .mascot-face{animation:shiver .28s linear infinite}
+.mascot-cap{display:inline-block;margin-top:4px;background:rgba(255,255,255,.92);color:#14507e;font-weight:700;font-size:13.5px;padding:5px 11px;border-radius:999px;max-width:190px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes shiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5px) rotate(-2deg)}75%{transform:translateX(2.5px) rotate(2deg)}}
+@media(max-width:560px){.mascot{margin-left:0}.mascot-face{font-size:52px}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;padding:7px 15px;border-radius:999px;background:var(--card);color:#fff;border:1px solid rgba(255,255,255,.35);font-family:inherit;font-size:15px;cursor:pointer}
@@ -89,11 +105,16 @@ footer a{color:#fff;font-weight:700}
 <div class="wrap">
   <header>
     <h1>আজকের আবহাওয়া</h1>
-    <p>বাংলাদেশের ৬৪ জেলার আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা আর বৃষ্টির খবর</p>
+    <p>বাংলাদেশের ৬৪ জেলা ও ৪৯৭ থানা/উপজেলার আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা আর বৃষ্টির খবর</p>
   </header>
   <div class="controls">
     <select id="district" aria-label="জেলা বেছে নিন"></select>
-    <button id="locate" type="button">আমার অবস্থান</button>
+    <select id="thana" aria-label="থানা/উপজেলা বেছে নিন"></select>
+    <button id="locate" type="button">📍 আমার অবস্থান</button>
+  </div>
+  <div class="search-wrap">
+    <input id="thanaSearch" type="search" placeholder="থানা খুঁজুন — যেমন: সারিয়াকান্দি" aria-label="থানা খুঁজুন" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
   </div>
   <div class="locate-msg" id="locateMsg" role="status" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
@@ -101,7 +122,7 @@ footer a{color:#fff;font-weight:700}
     <div class="card"><div class="status"><div class="spinner"></div>আবহাওয়ার তথ্য আনা হচ্ছে…</div></div>
   </main>
   <footer>
-    <div>তথ্যসূত্র: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+    <div>আবহাওয়ার তথ্য: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · থানা/উপজেলার তথ্য: <a href="https://github.com/nuhil/bangladesh-geocode" target="_blank" rel="noopener">Bangladesh GeoCode (BBS)</a></div>
     <div>মজার কুইজ খেলুন: <a href="https://codewithfuzail.github.io/mathakhatao-quiz/">মাথা খাটাও — কুইজ ও ধাঁধা</a></div>
   </footer>
 </div>
@@ -142,6 +163,8 @@ const DISTRICTS = [
 ["সুনামগঞ্জ","Sunamganj",25.0658,91.3950],["সিলেট","Sylhet",24.9045,91.8611],
 ["টাঙ্গাইল","Tangail",24.2513,89.9167],["ঠাকুরগাঁও","Thakurgaon",26.0337,88.4617]
 ];
+// থানা/উপজেলা (৪৯৭টি): জেলা (English) -> [বাংলা নাম, English, lat, lon] — উৎস: Bangladesh GeoCode / BBS
+const UPAZILAS = {"Cumilla":[["দেবিদ্বার","Debidwar",23.5797,90.9981],["বরুড়া","Barura",23.3569,91.04],["ব্রাহ্মণপাড়া","Brahmanpara",23.647,91.096],["চান্দিনা","Chandina",23.4463,90.9448],["চৌদ্দগ্রাম","Chauddagram",23.2218,91.2797],["দাউদকান্দি","Daudkandi",23.5029,90.7731],["হোমনা","Homna",23.68,90.8115],["লাকসাম","Laksam",23.2314,91.1049],["মুরাদনগর","Muradnagar",23.6781,90.9428],["নাঙ্গলকোট","Nangalkot",23.1403,91.2091],["কুমিল্লা আদর্শ সদর","Adarsha Sadar",23.4798,91.1567],["মেঘনা","Meghna",23.6258,90.6902],["মনোহরগঞ্জ","Manoharganj",23.1385,91.0667],["সদর দক্ষিণ","Sadar Dakkhin",23.3883,91.2022],["তিতাস","Titas",23.5909,90.7955],["বুড়িচং","Burichang",23.5352,91.1169],["লালমাই","Lalmai",23.2977,91.1594]],"Feni":[["ছাগলনাইয়া","Chhagalnaiya",23.0202,91.5065],["ফেনী সদর","Feni Sadar",22.9907,91.4159],["সোনাগাজী","Sonagazi",22.8538,91.3969],["ফুলগাজী","Fulgazi",23.1185,91.4416],["পরশুরাম","Parashuram",23.2024,91.4385],["দাগনভূঞা","Daganbhuiyan",22.972,91.3]],"Brahmanbaria":[["ব্রাহ্মণবাড়িয়া সদর","Brahmanbaria Sadar",23.9499,91.1159],["কসবা","Kasba",23.7609,91.1313],["নাসিরনগর","Nasirnagar",24.1823,91.1871],["সরাইল","Sarail",24.1025,91.1132],["আশুগঞ্জ","Ashuganj",24.0181,91.0183],["আখাউড়া","Akhaura",23.8407,91.1902],["নবীনগর","Nabinagar",23.8633,90.9797],["বাঞ্ছারামপুর","Banchharampur",23.7805,90.8073],["বিজয়নগর","Bijoynagar",23.9915,91.2274]],"Rangamati":[["রাঙ্গামাটি সদর","Rangamati Sadar",22.6451,92.2014],["কাপ্তাই","Kaptai",22.4624,92.2017],["কাউখালী","Kawkhali",22.6235,92.0123],["বাঘাইছড়ি","Baghaichhari",23.3828,92.2371],["বরকল","Barkal",22.831,92.3461],["লংগদু","Langadu",22.9701,92.2167],["রাজস্থলী","Rajasthali",22.3716,92.2446],["বিলাইছড়ি","Belaichhari",22.2574,92.4831],["জুরাছড়ি","Jurachhari",22.5593,92.4555],["নানিয়ারচর","Naniarchar",22.8337,92.0726]],"Noakhali":[["নোয়াখালী সদর","Noakhali Sadar",22.8083,91.0487],["কোম্পানীগঞ্জ","Companiganj",22.7587,91.3008],["বেগমগঞ্জ","Begumganj",22.9309,91.0943],["হাতিয়া","Hatiya",22.3482,91.0914],["সুবর্ণচর","Subarnachar",22.6192,91.1564],["কবিরহাট","Kabirhat",22.8109,91.1993],["সেনবাগ","Senbag",22.9906,91.2127],["চাটখিল","Chatkhil",23.0533,90.9637],["সোনাইমুড়ী","Sonaimuri",23.0263,91.0778]],"Chandpur":[["হাইমচর","Haimchar",23.0766,90.6172],["কচুয়া","Kachua",23.3593,90.8829],["শাহরাস্তি","Shahrasti",23.2059,90.9569],["চাঁদপুর সদর","Chandpur Sadar",23.2318,90.6514],["মতলব দক্ষিণ","Matlab Dakkhin",23.3482,90.7473],["হাজীগঞ্জ","Hajiganj",23.2578,90.8375],["মতলব উত্তর","Matlab Uttar",23.4101,90.6411],["ফরিদগঞ্জ","Faridganj",23.1442,90.7619]],"Lakshmipur":[["লক্ষ্মীপুর সদর","Lakshmipur Sadar",22.9113,90.8439],["কমলনগর","Kamalnagar",22.7574,90.8538],["রায়পুর","Raipur",23.0047,90.7315],["রামগতি","Ramgati",22.6249,90.9222],["রামগঞ্জ","Ramganj",23.0968,90.8727]],"Chattogram":[["রাঙ্গুনিয়া","Rangunia",22.4662,92.0683],["সীতাকুন্ড","Sitakunda",22.543,91.6569],["মীরসরাই","Mirsarai",22.8039,91.5476],["পটিয়া","Patiya",22.2931,91.9874],["সন্দ্বীপ","Sandwip",22.5106,91.4579],["বাঁশখালী","Banshkhali",22.0173,91.9381],["বোয়ালখালী","Boalkhali",22.3773,91.9662],["আনোয়ারা","Anwara",22.1976,91.8787],["চন্দনাইশ","Chandanaish",22.2124,92.0645],["সাতকানিয়া","Satkania",22.1059,92.0595],["লোহাগাড়া","Lohagara",21.9861,92.112],["হাটহাজারী","Hathazari",22.5262,91.7978],["ফটিকছড়ি","Fatikchhari",22.7555,91.7489],["রাউজান","Raozan",22.5197,91.9173],["কর্ণফুলী","Karnaphuli",22.2872,91.846]],"Cox's Bazar":[["কক্সবাজার সদর","Coxs Bazar Sadar",21.4661,92.0156],["চকরিয়া","Chakaria",21.7411,92.0517],["কুতুবদিয়া","Kutubdia",21.838,91.8625],["উখিয়া","Ukhia",21.2281,92.1153],["মহেশখালী","Maheshkhali",21.6072,91.9196],["পেকুয়া","Pekua",21.8159,91.9447],["রামু","Ramu",21.4388,92.1204],["টেকনাফ","Teknaf",20.9693,92.2371],["ঈদগাঁও","Eidgaon",21.5558,92.0592]],"Khagrachhari":[["খাগড়াছড়ি সদর","Khagrachhari Sadar",23.1584,91.9983],["দিঘীনালা","Dighinala",23.4158,92.059],["পানছড়ি","Panchhari",23.3422,91.9246],["লক্ষীছড়ি","Lakkhichhari",22.7836,91.9311],["মহালছড়ি","Mahalchhari",22.9835,92.0495],["মানিকছড়ি","Manikchhari",22.8519,91.8268],["রামগড়","Ramgarh",22.954,91.7761],["মাটিরাঙ্গা","Matiranga",23.1627,91.8549],["গুইমারা","Guimara",22.9582,91.9226]],"Bandarban":[["বান্দরবান সদর","Bandarban Sadar",22.0655,92.2327],["আলীকদম","Alikadam",21.5962,92.4034],["নাইক্ষ্যংছড়ি","Naikkhongchhari",21.4714,92.243],["রোয়াংছড়ি","Rowangchhari",22.1994,92.3519],["লামা","Lama",21.8103,92.2116],["রুমা","Ruma",22.0078,92.4486],["থানচি","Thanchi",21.6426,92.5333]],"Sirajganj":[["বেলকুচি","Belkuchi",24.2979,89.7015],["চৌহালি","Chouhali",24.1394,89.7574],["কামারখন্দ","Kamarkhanda",24.3775,89.6423],["কাজীপুর","Kazipur",24.6716,89.6889],["রায়গঞ্জ","Rayganj",24.4922,89.5153],["শাহজাদপুর","Shahjadpur",24.163,89.6307],["সিরাজগঞ্জ সদর","Sirajganj Sadar",24.4943,89.6896],["তাড়াশ","Tarash",24.4454,89.3578],["উল্লাপাড়া","Ullapara",24.3278,89.5182]],"Pabna":[["সুজানগর","Sujanagar",23.8978,89.514],["ঈশ্বরদী","Ishwardi",24.0802,89.0943],["ভাঙ্গুড়া","Bhangura",24.2389,89.3964],["পাবনা সদর","Pabna Sadar",23.9949,89.2811],["বেড়া","Bera",23.9425,89.6572],["আটঘরিয়া","Atgharia",24.1074,89.2827],["চাটমোহর","Chatmohar",24.2241,89.3032],["সাঁথিয়া","Santhia",24.0434,89.5159],["ফরিদপুর","Faridpur",24.1581,89.4495]],"Bogura":[["কাহালু","Kahaloo",24.8325,89.2514],["বগুড়া সদর","Bogura Sadar",24.8954,89.3561],["সারিয়াকান্দি","Sariakandi",24.8789,89.6166],["শাজাহানপুর","Shajahanpur",24.7602,89.3756],["দুপচাচিঁয়া","Dupchachia",24.8824,89.1398],["আদমদিঘি","Adamdighi",24.8001,89.0597],["নন্দিগ্রাম","Nandigram",24.6812,89.2272],["সোনাতলা","Sonatala",24.9974,89.5142],["ধুনট","Dhunat",24.6826,89.5502],["গাবতলী","Gabtali",24.8872,89.4648],["শেরপুর","Sherpur",24.6287,89.4226],["শিবগঞ্জ","Shibganj",25.0168,89.3065]],"Rajshahi":[["পবা","Paba",24.3381,88.5907],["দুর্গাপুর","Durgapur",24.4683,88.7609],["মোহনপুর","Mohanpur",24.5548,88.6408],["চারঘাট","Charghat",24.3012,88.7751],["পুঠিয়া","Puthia",24.4115,88.8274],["বাঘা","Bagha",24.2059,88.834],["গোদাগাড়ী","Godagari",24.4831,88.4149],["তানোর","Tanore",24.6199,88.5309],["বাগমারা","Bagmara",24.5936,88.8092]],"Natore":[["নাটোর সদর","Natore Sadar",24.3971,88.99],["সিংড়া","Singra",24.5244,89.1843],["বড়াইগ্রাম","Baraigram",24.2732,89.15],["বাগাতিপাড়া","Bagatipara",24.3133,88.9479],["লালপুর","Lalpur",24.1998,88.9857],["গুরুদাসপুর","Gurudaspur",24.3737,89.2054],["নলডাঙ্গা","Naldanga",24.506,88.9756]],"Joypurhat":[["আক্কেলপুর","Akkelpur",24.9335,89.042],["কালাই","Kalai",25.0781,89.1988],["ক্ষেতলাল","Khetlal",25.0234,89.1177],["পাঁচবিবি","Panchbibi",25.205,89.0719],["জয়পুরহাট সদর","Joypurhat Sadar",25.1077,89.0215]],"Chapainawabganj":[["চাঁপাইনবাবগঞ্জ সদর","Chapainawabganj Sadar",24.5653,88.2581],["গোমস্তাপুর","Gomastapur",24.8586,88.3554],["নাচোল","Nachole",24.7271,88.3963],["ভোলাহাট","Bholahat",24.8972,88.2095],["শিবগঞ্জ","Shibganj",24.705,88.1549]],"Naogaon":[["মহাদেবপুর","Mahadebpur",24.9218,88.7637],["বদলগাছী","Badalgachhi",24.9675,88.9425],["পত্নিতলা","Patnitala",25.0775,88.7146],["ধামইরহাট","Dhamoirhat",25.1305,88.8242],["নিয়ামতপুর","Niamatpur",24.8305,88.5502],["মান্দা","Manda",24.7463,88.712],["আত্রাই","Atrai",24.6248,88.9891],["রাণীনগর","Raninagar",24.7117,89.0201],["নওগাঁ সদর","Naogaon Sadar",24.812,88.898],["পোরশা","Porsha",24.995,88.5174],["সাপাহার","Sapahar",25.1194,88.5307]],"Jashore":[["মণিরামপুর","Manirampur",23.0065,89.2199],["অভয়নগর","Abhaynagar",23.0177,89.4197],["বাঘারপাড়া","Bagharpara",23.2425,89.3354],["চৌগাছা","Chaugachha",23.2633,89.0233],["ঝিকরগাছা","Jhikargachha",23.0687,89.0543],["কেশবপুর","Keshabpur",22.8804,89.2315],["যশোর সদর","Jashore Sadar",23.1825,89.2189],["শার্শা","Sharsha",23.0448,88.9411]],"Satkhira":[["আশাশুনি","Ashashuni",22.5192,89.1874],["দেবহাটা","Debhata",22.5965,89.0135],["কলারোয়া","Kalaroa",22.8803,89.0302],["সাতক্ষীরা সদর","Satkhira Sadar",22.7203,89.0383],["শ্যামনগর","Shyamnagar",22.0122,89.1806],["তালা","Tala",22.7399,89.2106],["কালিগঞ্জ","Kaliganj",22.4474,89.0624]],"Meherpur":[["মুজিবনগর","Mujibnagar",23.668,88.6207],["মেহেরপুর সদর","Meherpur Sadar",23.7653,88.6614],["গাংনী","Gangni",23.8574,88.7707]],"Narail":[["নড়াইল সদর","Narail Sadar",23.1549,89.4951],["লোহাগড়া","Lohagara",23.2042,89.6242],["কালিয়া","Kalia",23.0292,89.6416]],"Chuadanga":[["চুয়াডাঙ্গা সদর","Chuadanga Sadar",23.5895,88.8854],["আলমডাঙ্গা","Alamdanga",23.7295,88.9082],["দামুড়হুদা","Damurhuda",23.592,88.7398],["জীবননগর","Jibannagar",23.443,88.8503]],"Kushtia":[["কুষ্টিয়া সদর","Kushtia Sadar",23.8245,89.0898],["কুমারখালী","Kumarkhali",23.8582,89.2103],["খোকসা","Khoksa",23.8108,89.3004],["মিরপুর","Mirpur",23.8972,88.9862],["দৌলতপুর","Daulatpur",24.0343,88.8355],["ভেড়ামারা","Bheramara",24.0563,88.9812]],"Magura":[["শালিখা","Shalikha",23.3477,89.3593],["শ্রীপুর","Sreepur",23.5977,89.4241],["মাগুরা সদর","Magura Sadar",23.4519,89.4124],["মহম্মদপুর","Mohammadpur",23.4001,89.5507]],"Khulna":[["পাইকগাছা","Paikgachha",22.5901,89.3402],["ফুলতলা","Phultala",22.9483,89.4542],["দিঘলিয়া","Dighalia",22.9215,89.5538],["রূপসা","Rupsa",22.8192,89.6362],["তেরখাদা","Terokhada",22.914,89.6551],["ডুমুরিয়া","Dumuria",22.8058,89.398],["বটিয়াঘাটা","Batiaghata",22.7133,89.5149],["দাকোপ","Dacope",22.242,89.5264],["কয়রা","Koyra",22.0779,89.3951]],"Bagerhat":[["ফকিরহাট","Fakirhat",22.7426,89.6661],["বাগেরহাট সদর","Bagerhat Sadar",22.6761,89.7627],["মোল্লাহাট","Mollahat",22.8842,89.773],["শরণখোলা","Sharankhola",22.0631,89.8217],["রামপাল","Rampal",22.5903,89.6514],["মোড়েলগঞ্জ","Morelganj",22.4833,89.8342],["কচুয়া","Kachua",22.6521,89.8739],["মোংলা","Mongla",22.1165,89.6597],["চিতলমারী","Chitalmari",22.8111,89.8653]],"Jhenaidah":[["ঝিনাইদহ সদর","Jhenaidah Sadar",23.5164,89.1575],["শৈলকুপা","Shailkupa",23.6636,89.2426],["হরিণাকুন্ডু","Harinakundu",23.6435,89.0769],["কালীগঞ্জ","Kaliganj",23.3696,89.1523],["কোটচাঁদপুর","Kotchandpur",23.445,89.0014],["মহেশপুর","Maheshpur",23.3202,88.8597]],"Jhalokati":[["ঝালকাঠি সদর","Jhalokathi Sadar",22.6798,90.1928],["কাঠালিয়া","Kanthalia",22.4194,90.1021],["নলছিটি","Nalchhity",22.601,90.2715],["রাজাপুর","Rajapur",22.5497,90.1309]],"Patuakhali":[["বাউফল","Bauphal",22.4373,90.5465],["পটুয়াখালী সদর","Patuakhali Sadar",22.3345,90.3293],["দুমকি","Dumki",22.4483,90.3731],["দশমিনা","Dashmina",22.2508,90.5543],["কলাপাড়া","Kalapara",21.9337,90.2217],["মির্জাগঞ্জ","Mirzaganj",22.3555,90.2174],["গলাচিপা","Galachipa",22.1478,90.4605],["রাঙ্গাবালী","Rangabali",21.9316,90.4305]],"Pirojpur":[["পিরোজপুর সদর","Pirojpur Sadar",22.6092,89.9793],["নাজিরপুর","Nazirpur",22.7699,89.9748],["কাউখালী","Kawkhali",22.6063,90.0573],["ইন্দুরকানী","Indurkani",22.4662,89.9652],["ভান্ডারিয়া","Bhandaria",22.4518,90.0197],["মঠবাড়ীয়া","Mathbaria",22.2829,89.9493],["নেছারাবাদ","Nesarabad (Swarupkathi)",22.7214,90.0856]],"Barishal":[["বরিশাল সদর","Barishal Sadar (Kotwali)",22.7148,90.4096],["বাকেরগঞ্জ","Bakerganj",22.5548,90.3901],["বাবুগঞ্জ","Babuganj",22.8246,90.3127],["উজিরপুর","Ujirpur",22.8657,90.165],["বানারীপাড়া","Banaripara",22.8112,90.1292],["গৌরনদী","Gaurnadi",22.9698,90.2429],["আগৈলঝাড়া","Agailjhara",22.9676,90.1405],["মেহেন্দিগঞ্জ","Mehendiganj",22.816,90.519],["মুলাদী","Muladi",22.9551,90.376],["হিজলা","Hijla",22.9628,90.5518]],"Bhola":[["ভোলা সদর","Bhola Sadar",22.7072,90.6305],["বোরহান উদ্দিন","Borhanuddin",22.4854,90.7154],["চরফ্যাশন","Charfasson",22.0449,90.7246],["দৌলতখান","Daulatkhan",22.6421,90.7455],["মনপুরা","Monpura",22.2222,90.9431],["তজুমদ্দিন","Tazumuddin",22.4525,90.8598],["লালমোহন","Lalmohan",22.3023,90.7714]],"Barguna":[["আমতলী","Amtali",22.1465,90.27],["বরগুনা সদর","Barguna Sadar",22.1269,90.1017],["বেতাগী","Betagi",22.3482,90.1494],["বামনা","Bamna",22.2723,90.0573],["পাথরঘাটা","Patharghata",22.0897,89.9594],["তালতলি","Taltali",21.9676,90.1006]],"Sylhet":[["বালাগঞ্জ","Balaganj",24.6887,91.8299],["বিয়ানীবাজার","Beanibazar",24.8493,92.1596],["বিশ্বনাথ","Bishwanath",24.8347,91.7281],["কোম্পানীগঞ্জ","Companiganj",25.0799,91.7731],["ফেঞ্চুগঞ্জ","Fenchuganj",24.6936,91.963],["গোলাপগঞ্জ","Golapganj",24.8105,92.0184],["গোয়াইনঘাট","Gowainghat",25.0815,91.959],["জৈন্তাপুর","Jaintapur",25.058,92.1045],["কানাইঘাট","Kanaighat",24.9932,92.2191],["সিলেট সদর","Sylhet Sadar",24.9443,91.8459],["জকিগঞ্জ","Zakiganj",24.9253,92.3679],["দক্ষিণ সুরমা","Dakkhin Surma",24.8171,91.8771],["ওসমানী নগর","Osmaninagar",24.7034,91.7319]],"Moulvibazar":[["বড়লেখা","Baralekha",24.7085,92.1764],["কমলগঞ্জ","Kamalganj",24.3169,91.8602],["কুলাউড়া","Kulaura",24.49,92.0151],["মৌলভীবাজার সদর","Moulvibazar Sadar",24.4994,91.7132],["রাজনগর","Rajnagar",24.5652,91.8635],["শ্রীমঙ্গল","Sreemangal",24.3022,91.699],["জুড়ী","Juri",24.5539,92.1452]],"Habiganj":[["নবীগঞ্জ","Nabiganj",24.5707,91.5482],["বাহুবল","Bahubal",24.3614,91.5446],["আজমিরীগঞ্জ","Ajmiriganj",24.5535,91.2814],["বানিয়াচং","Baniachong",24.4988,91.3669],["লাখাই","Lakhai",24.2985,91.2609],["চুনারুঘাট","Chunarughat",24.18,91.5158],["হবিগঞ্জ সদর","Habiganj Sadar",24.3509,91.4158],["মাধবপুর","Madhabpur",24.1204,91.3374],["শায়েস্তাগঞ্জ","Shayestaganj",24.275,91.4068]],"Sunamganj":[["সুনামগঞ্জ সদর","Sunamganj Sadar",25.0539,91.4],["শান্তিগঞ্জ","Shantiganj",24.9124,91.4078],["বিশ্বম্ভরপুর","Bishwambharpur",25.1089,91.3152],["ছাতক","Chhatak",24.9489,91.6145],["জগন্নাথপুর","Jagannathpur",24.7502,91.5567],["দোয়ারাবাজার","Dowarabazar",25.0716,91.5612],["তাহিরপুর","Tahirpur",25.129,91.1637],["ধর্মপাশা","Dharmapasha",24.9443,91.0638],["জামালগঞ্জ","Jamalganj",24.9559,91.2033],["শাল্লা","Shalla",24.6875,91.2589],["দিরাই","Derai",24.7874,91.3361],["মধ্যনগর","Madhyanagar",25.0902,91.0133]],"Narsingdi":[["বেলাবো","Belabo",24.1015,90.8487],["মনোহরদী","Manohardi",24.1608,90.7308],["নরসিংদী সদর","Narsingdi Sadar",23.8691,90.708],["পলাশ","Palash",23.9564,90.6499],["রায়পুরা","Raipura",23.9619,90.8721],["শিবপুর","Shibpur",24.0276,90.747]],"Gazipur":[["কালীগঞ্জ","Kaliganj",23.9648,90.5552],["কালিয়াকৈর","Kaliakair",24.1022,90.2656],["কাপাসিয়া","Kapasia",24.1478,90.6005],["গাজীপুর সদর","Gazipur Sadar",24.0849,90.4248],["শ্রীপুর","Sreepur",24.2058,90.4436]],"Shariatpur":[["শরিয়তপুর সদর","Shariatpur Sadar",23.2188,90.3167],["নড়িয়া","Naria",23.3058,90.4277],["জাজিরা","Zajira",23.3656,90.3237],["গোসাইরহাট","Gosairhat",23.0817,90.4569],["ভেদরগঞ্জ","Bhedarganj",23.2477,90.5136],["ডামুড্যা","Damudya",23.1399,90.4226]],"Narayanganj":[["আড়াইহাজার","Araihazar",23.7643,90.6694],["বন্দর","Bandar",23.6409,90.5455],["নারায়নগঞ্জ সদর","Narayanganj Sadar",23.6127,90.4697],["রূপগঞ্জ","Rupganj",23.8124,90.54],["সোনারগাঁ","Sonargaon",23.6747,90.5943]],"Tangail":[["বাসাইল","Basail",24.2338,90.0402],["ভুয়াপুর","Bhuanpur",24.4772,89.8159],["দেলদুয়ার","Delduar",24.1475,89.939],["ঘাটাইল","Ghatail",24.4737,90.053],["গোপালপুর","Gopalpur",24.5724,89.9018],["মধুপুর","Madhupur",24.6501,90.0623],["মির্জাপুর","Mirzapur",24.1181,90.1072],["নাগরপুর","Nagarpur",24.0506,89.8755],["সখিপুর","Sakhipur",24.3063,90.1749],["টাঙ্গাইল সদর","Tangail Sadar",24.2596,89.8671],["কালিহাতী","Kalihati",24.3597,89.9467],["ধনবাড়ী","Dhanbari",24.6875,89.9335]],"Kishoreganj":[["ইটনা","Itna",24.5509,91.0841],["কটিয়াদী","Katiadi",24.2952,90.8208],["ভৈরব","Bhairab",24.1022,90.9812],["তাড়াইল","Tarail",24.5509,90.8905],["হোসেনপুর","Hossainpur",24.4483,90.6634],["পাকুন্দিয়া","Pakundia",24.3215,90.6937],["কুলিয়ারচর","Kuliarchar",24.1531,90.8866],["কিশোরগঞ্জ সদর","Kishoreganj Sadar",24.426,90.7833],["করিমগঞ্জ","Karimganj",24.4543,90.8964],["বাজিতপুর","Bajitpur",24.2266,90.9485],["অষ্টগ্রাম","Austagram",24.3236,91.1225],["মিঠামইন","Mithamain",24.4331,91.1109],["নিকলী","Nikli",24.3383,90.9609]],"Manikganj":[["হরিরামপুর","Harirampur",23.7207,89.9459],["সাটুরিয়া","Saturia",23.9585,90.001],["মানিকগঞ্জ সদর","Manikganj Sadar",23.8367,90.03],["ঘিওর","Ghior",23.8744,89.9039],["শিবালয়","Shibalay",23.8384,89.8108],["দৌলতপুর","Daulatpur",23.9562,89.7986],["সিংগাইর","Singair",23.7834,90.154]],"Dhaka":[["সাভার","Savar",23.88,90.2806],["ধামরাই","Dhamrai",23.939,90.1408],["কেরাণীগঞ্জ","Keraniganj",23.6943,90.3437],["নবাবগঞ্জ","Nawabganj",23.6724,90.1608],["দোহার","Dohar",23.6016,90.1084]],"Munshiganj":[["মুন্সিগঞ্জ সদর","Munshiganj Sadar",23.4875,90.5261],["শ্রীনগর","Sreenagar",23.5464,90.2636],["সিরাজদিখান","Sirajdikhan",23.5976,90.358],["লৌহজং","Louhajang",23.4692,90.3435],["গজারিয়া","Gazaria",23.5472,90.629],["টংগীবাড়ি","Tongibari",23.4748,90.4528]],"Rajbari":[["রাজবাড়ী সদর","Rajbari Sadar",23.7172,89.6561],["গোয়ালন্দ","Goalanda",23.7558,89.7652],["পাংশা","Pangsha",23.789,89.3878],["বালিয়াকান্দি","Baliakandi",23.6506,89.5517],["কালুখালী","Kalukhali",23.7419,89.4753]],"Madaripur":[["মাদারীপুর সদর","Madaripur Sadar",23.1912,90.1784],["শিবচর","Shibchar",23.3732,90.176],["কালকিনি","Kalkini",23.067,90.2807],["রাজৈর","Rajoir",23.2021,90.0386],["ডাসার","Dasar",23.092,90.1607]],"Gopalganj":[["গোপালগঞ্জ সদর","Gopalganj Sadar",23.0606,89.8477],["কাশিয়ানী","Kashiani",23.1913,89.7952],["টুংগীপাড়া","Tungipara",22.9236,89.9022],["কোটালীপাড়া","Kotalipara",23.0105,90.0202],["মুকসুদপুর","Muksudpur",23.2661,89.9158]],"Faridpur":[["ফরিদপুর সদর","Faridpur Sadar",23.5974,89.8127],["আলফাডাঙ্গা","Alfadanga",23.2951,89.6703],["বোয়ালমারী","Boalmari",23.3987,89.6924],["সদরপুর","Sadarpur",23.4984,90.0509],["নগরকান্দা","Nagarkanda",23.4343,89.8956],["ভাঙ্গা","Bhanga",23.3891,90.01],["চরভদ্রাসন","Char Bhadrasan",23.5901,89.9801],["মধুখালী","Madhukhali",23.5411,89.6111],["সালথা","Saltha",23.418,89.8008]],"Panchagarh":[["পঞ্চগড় সদর","Panchagarh Sadar",26.3648,88.5911],["দেবীগঞ্জ","Debiganj",26.127,88.7174],["বোদা","Boda",26.235,88.6188],["আটোয়ারী","Atowari",26.2508,88.4246],["তেতুলিয়া","Tentulia",26.5125,88.4306]],"Dinajpur":[["নবাবগঞ্জ","Nababganj",25.4209,89.0906],["বীরগঞ্জ","Birganj",25.9294,88.6258],["ঘোড়াঘাট","Ghoraghat",25.2873,89.2148],["বিরামপুর","Birampur",25.3799,88.9634],["পার্বতীপুর","Parbatipur",25.6198,88.923],["বোচাগঞ্জ","Bochaganj",25.7862,88.4533],["কাহারোল","Kaharole",25.8025,88.5985],["ফুলবাড়ী","Fulbari",25.4714,88.9007],["দিনাজপুর সদর","Dinajpur Sadar",25.6082,88.6757],["হাকিমপুর","Hakimpur",25.2928,89.0612],["খানসামা","Khansama",25.8717,88.7646],["বিরল","Birol",25.6469,88.5472],["চিরিরবন্দর","Chirirbandar",25.6667,88.7833]],"Lalmonirhat":[["লালমনিরহাট সদর","Lalmonirhat Sadar",25.8787,89.4534],["কালীগঞ্জ","Kaliganj",25.9856,89.2417],["হাতীবান্ধা","Hatibandha",26.1203,89.1436],["পাটগ্রাম","Patgram",26.3434,89.0195],["আদিতমারী","Aditmari",25.943,89.3682]],"Nilphamari":[["সৈয়দপুর","Saidpur",25.8037,88.9205],["ডোমার","Domar",26.1596,88.8254],["ডিমলা","Dimla",26.1731,88.9739],["জলঢাকা","Jaldhaka",26.0312,88.9936],["কিশোরগঞ্জ","Kishoreganj",25.898,89.0331],["নীলফামারী সদর","Nilphamari Sadar",25.942,88.8547]],"Gaibandha":[["সাদুল্লাপুর","Sadullapur",25.3949,89.4257],["গাইবান্ধা সদর","Gaibandha Sadar",25.35,89.5656],["পলাশবাড়ী","Palashbari",25.2651,89.3918],["সাঘাটা","Saghata",25.1252,89.5635],["গোবিন্দগঞ্জ","Gobindaganj",25.1577,89.3697],["সুন্দরগঞ্জ","Sundarganj",25.5102,89.5618],["ফুলছড়ি","Fulchhari",25.2538,89.6533]],"Thakurgaon":[["ঠাকুরগাঁও সদর","Thakurgaon Sadar",26.0717,88.4638],["পীরগঞ্জ","Pirganj",25.8425,88.3679],["রাণীশংকৈল","Ranishankail",25.9408,88.2459],["হরিপুর","Haripur",25.8788,88.1545],["বালিয়াডাঙ্গী","Baliadangi",26.1082,88.2635],["রূহিয়া","Ruhia",26.1675,88.3946],["ভূল্লী","Bhulli",26.1385,88.4872]],"Rangpur":[["রংপুর সদর","Rangpur Sadar",25.7512,89.1506],["গংগাচড়া","Gangachara",25.8802,89.201],["তারাগঞ্জ","Taraganj",25.7834,89.0333],["বদরগঞ্জ","Badarganj",25.6678,89.0549],["মিঠাপুকুর","Mithapukur",25.5721,89.2609],["পীরগঞ্জ","Pirganj",25.4258,89.2747],["কাউনিয়া","Kaunia",25.7664,89.3937],["পীরগাছা","Pirgachha",25.665,89.4223]],"Kurigram":[["কুড়িগ্রাম সদর","Kurigram Sadar",25.8273,89.6915],["নাগেশ্বরী","Nageshwari",25.9599,89.7395],["ভুরুঙ্গামারী","Bhurungamari",26.1155,89.6934],["ফুলবাড়ী","Phulbari",25.9477,89.5717],["রাজারহাট","Rajarhat",25.7874,89.5416],["উলিপুর","Ulipur",25.6897,89.6687],["চিলমারী","Chilmari",25.5639,89.7182],["রৌমারী","Roumari",25.5931,89.8281],["চর রাজিবপুর","Rajibpur",25.4443,89.7642]],"Sherpur":[["শেরপুর সদর","Sherpur Sadar",24.9908,90.0216],["নালিতাবাড়ী","Nalitabari",25.1173,90.1844],["শ্রীবরদী","Sreebardi",25.1648,89.9571],["নকলা","Nakla",24.958,90.1848],["ঝিনাইগাতী","Jhenaigati",25.1824,90.0541]],"Mymensingh":[["ফুলবাড়ীয়া","Fulbaria",24.5868,90.2562],["ত্রিশাল","Trishal",24.5637,90.4104],["ভালুকা","Bhaluka",24.3816,90.3539],["মুক্তাগাছা","Muktagachha",24.7443,90.2055],["ময়মনসিংহ সদর","Mymensingh Sadar",24.8461,90.2642],["ধোবাউড়া","Dhobaura",25.1012,90.5256],["ফুলপুর","Fulpur",24.9529,90.3529],["হালুয়াঘাট","Haluaghat",25.0841,90.3521],["গৌরীপুর","Gouripur",24.7565,90.5861],["গফরগাঁও","Gafargaon",24.3937,90.5499],["ঈশ্বরগঞ্জ","Ishwarganj",24.6448,90.5995],["নান্দাইল","Nandail",24.5495,90.6768],["তারাকান্দা","Tarakanda",24.8641,90.4634]],"Jamalpur":[["জামালপুর সদর","Jamalpur Sadar",24.8428,90.0152],["মেলান্দহ","Melandaha",24.956,89.828],["ইসলামপুর","Islampur",25.0756,89.7631],["দেওয়ানগঞ্জ","Dewanganj",25.268,89.7663],["সরিষাবাড়ী","Sarishabari",24.7216,89.8306],["মাদারগঞ্জ","Madarganj",24.8851,89.7418],["বকশীগঞ্জ","Bakshiganj",25.2144,89.8522]],"Netrokona":[["বারহাট্টা","Barhatta",24.9223,90.8851],["দুর্গাপুর","Durgapur",25.0891,90.6833],["কেন্দুয়া","Kendua",24.678,90.8022],["আটপাড়া","Atpara",24.794,90.8771],["মদন","Madan",24.6783,90.967],["খালিয়াজুরী","Khaliajuri",24.705,91.1218],["কলমাকান্দা","Kalmakanda",25.0776,90.8576],["মোহনগঞ্জ","Mohanganj",24.8279,91.0234],["পূর্বধলা","Purbadhala",24.934,90.6029],["নেত্রকোণা সদর","Netrakona Sadar",24.8872,90.7381]]};
 const POPULAR = ["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী","সিলেট","বরিশাল","রংপুর","কুমিল্লা","বগুড়া","ময়মনসিংহ"];
 const WMO = {
 0:["পরিষ্কার আকাশ","sun"],1:["প্রায় পরিষ্কার","sun"],2:["আংশিক মেঘলা","partly"],3:["মেঘলা","cloud"],
@@ -204,6 +227,7 @@ function fmtDate(s){
   return DAYS[p.dow] + ", " + bn(p.d) + " " + MONTHS[p.m-1];
 }
 const select = document.getElementById("district");
+const thanaSelect = document.getElementById("thana");
 const chipsEl = document.getElementById("chips");
 const app = document.getElementById("app");
 [...DISTRICTS].sort((a,b)=>a[0].localeCompare(b[0],"bn")).forEach(d=>{
@@ -211,12 +235,37 @@ const app = document.getElementById("app");
   o.value = d[1]; o.textContent = d[0] + " (" + d[1] + ")";
   select.appendChild(o);
 });
+function districtByEn(en){ return DISTRICTS.find(x=>x[1]===en); }
+function districtPlace(d){
+  return {bn:d[0], en:d[1], districtEn:d[1], districtBn:d[0], thanaEn:null, lat:d[2], lon:d[3]};
+}
+function thanaPlace(districtEn, t){
+  const d = districtByEn(districtEn);
+  return {bn:t[0], en:t[1], districtEn:districtEn, districtBn:d ? d[0] : "", thanaEn:t[1], lat:t[2], lon:t[3]};
+}
+function populateThanas(districtEn, selectedThanaEn){
+  thanaSelect.innerHTML = "";
+  const all = document.createElement("option");
+  all.value = ""; all.textContent = "সব থানা (জেলা সদর)";
+  thanaSelect.appendChild(all);
+  [...(UPAZILAS[districtEn] || [])].sort((a,b)=>a[0].localeCompare(b[0],"bn")).forEach(t=>{
+    const o = document.createElement("option");
+    o.value = t[1]; o.textContent = t[0] + " (" + t[1] + ")";
+    thanaSelect.appendChild(o);
+  });
+  thanaSelect.value = selectedThanaEn || "";
+}
+function selectPlace(place){
+  select.value = place.districtEn;
+  populateThanas(place.districtEn, place.thanaEn);
+  load(place);
+}
 POPULAR.forEach(name=>{
   const b = document.createElement("button");
   b.className = "chip"; b.type = "button"; b.textContent = name; b.dataset.name = name;
   b.addEventListener("click", ()=>{
     const d = DISTRICTS.find(x=>x[0]===name);
-    if(d){ select.value = d[1]; load(d); }
+    if(d){ hideLocateMsg(); selectPlace(districtPlace(d)); }
   });
   chipsEl.appendChild(b);
 });
@@ -224,8 +273,62 @@ function markChips(bnName){
   chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.toggle("active", c.dataset.name===bnName));
 }
 select.addEventListener("change", ()=>{
-  const d = DISTRICTS.find(x=>x[1]===select.value);
-  if(d) load(d);
+  const d = districtByEn(select.value);
+  if(d){ hideLocateMsg(); selectPlace(districtPlace(d)); }
+});
+thanaSelect.addEventListener("change", ()=>{
+  hideLocateMsg();
+  const districtEn = select.value;
+  if(!thanaSelect.value){
+    const d = districtByEn(districtEn);
+    if(d) load(districtPlace(d));
+    return;
+  }
+  const t = (UPAZILAS[districtEn] || []).find(x=>x[1]===thanaSelect.value);
+  if(t) load(thanaPlace(districtEn, t));
+});
+// থানা খোঁজা
+function normText(s){
+  return String(s).normalize("NFC").toLowerCase()
+    .replace(/\u09AF\u09BC/g, "\u09DF").replace(/\u09A1\u09BC/g, "\u09DC").replace(/\u09A2\u09BC/g, "\u09DD")
+    .replace(/\s+/g, " ").trim();
+}
+const searchInput = document.getElementById("thanaSearch");
+const searchResults = document.getElementById("searchResults");
+searchInput.addEventListener("input", ()=>{
+  const q = normText(searchInput.value);
+  if(q.length < 2){ searchResults.className = "search-results"; searchResults.innerHTML = ""; return; }
+  const hits = [];
+  DISTRICTS.forEach(d=>{
+    (UPAZILAS[d[1]] || []).forEach(t=>{
+      if(normText(t[0]).includes(q) || normText(t[1]).includes(q)){
+        hits.push({place: thanaPlace(d[1], t), label: t[0] + " থানা — " + d[0] + " জেলা"});
+      }
+    });
+    if(normText(d[0]).includes(q) || normText(d[1]).includes(q)){
+      hits.push({place: districtPlace(d), label: d[0] + " জেলা"});
+    }
+  });
+  searchResults.innerHTML = "";
+  if(!hits.length){
+    searchResults.innerHTML = '<div class="none">কোনো থানা/জেলা পাওয়া যায়নি। বানান দেখে আবার লিখুন।</div>';
+  } else {
+    hits.slice(0, 8).forEach(h=>{
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = h.label;
+      b.addEventListener("click", ()=>{
+        searchResults.className = "search-results";
+        searchInput.value = "";
+        hideLocateMsg();
+        selectPlace(h.place);
+      });
+      searchResults.appendChild(b);
+    });
+  }
+  searchResults.className = "search-results show";
+});
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".search-wrap")) searchResults.className = "search-results";
 });
 const locateBtn = document.getElementById("locate");
 const locateMsg = document.getElementById("locateMsg");
@@ -234,54 +337,102 @@ function showLocateMsg(text, ok){
   locateMsg.className = "locate-msg show" + (ok ? " ok" : "");
 }
 function hideLocateMsg(){ locateMsg.className = "locate-msg"; locateMsg.textContent = ""; }
-locateBtn.addEventListener("click", ()=>{
-  if(!navigator.geolocation){
-    showLocateMsg("দুঃখিত, আপনার ব্রাউজারে অবস্থান খোঁজার সুবিধা নেই। চিন্তা নেই — উপরের তালিকা থেকে নিজের জেলা বেছে নিলেই আবহাওয়া দেখতে পাবেন।");
-    return;
+function distKm(la1, lo1, la2, lo2){
+  const p = Math.PI / 180;
+  const a = Math.sin((la2-la1)*p/2)**2 + Math.cos(la1*p) * Math.cos(la2*p) * Math.sin((lo2-lo1)*p/2)**2;
+  return 12742 * Math.asin(Math.sqrt(a));
+}
+function nearestPlace(la, lo){
+  let bestThana = null, bestThanaKm = 1e9, bestDistrict = null, bestDistrictKm = 1e9;
+  DISTRICTS.forEach(d=>{
+    const km = distKm(la, lo, d[2], d[3]);
+    if(km < bestDistrictKm){ bestDistrictKm = km; bestDistrict = d; }
+    (UPAZILAS[d[1]] || []).forEach(t=>{
+      const tkm = distKm(la, lo, t[2], t[3]);
+      if(tkm < bestThanaKm){ bestThanaKm = tkm; bestThana = thanaPlace(d[1], t); }
+    });
+  });
+  if(bestThana && bestThanaKm <= 50) return {place: bestThana, km: bestThanaKm, isThana: true};
+  return {place: districtPlace(bestDistrict), km: bestDistrictKm, isThana: false};
+}
+async function ipFallback(reasonText){
+  showLocateMsg("সঠিক অবস্থান পাওয়া যায়নি, তাই ইন্টারনেট সংযোগ থেকে আনুমানিক অবস্থান খোঁজা হচ্ছে…", true);
+  try{
+    const res = await fetch("https://ipwho.is/");
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if(!data || data.success === false || typeof data.latitude !== "number" || typeof data.longitude !== "number"){
+      throw new Error("no coords");
+    }
+    const near = nearestPlace(data.latitude, data.longitude);
+    const place = near.place;
+    showLocateMsg("আপনার আনুমানিক অবস্থান অনুযায়ী " + (near.isThana ? place.bn + " থানা, " + place.districtBn + " জেলা" : place.bn + " জেলা")
+      + " বেছে নেওয়া হয়েছে — ওই এলাকার আবহাওয়া দেখানো হচ্ছে। এটা ইন্টারনেট সংযোগ থেকে পাওয়া আনুমানিক অবস্থান, তাই একটু এদিক-ওদিক হতে পারে। "
+      + "একদম সঠিক অবস্থানের জন্য ফোনের Location/GPS অন করুন, তারপর ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে Location-এ “Allow” করে আবার “আমার অবস্থান” চাপুন।", true);
+    selectPlace(place);
+    return true;
+  }catch(e){
+    showLocateMsg(reasonText + " আনুমানিক অবস্থানও পাওয়া যায়নি। চিন্তা নেই — উপরের তালিকা থেকে নিজের জেলা ও থানা বেছে নিলেই আবহাওয়া দেখতে পাবেন।");
+    return false;
   }
+}
+async function locateMe(){
   locateBtn.disabled = true;
   locateBtn.textContent = "অবস্থান খোঁজা হচ্ছে…";
-  showLocateMsg("আপনার অবস্থান খোঁজা হচ্ছে, একটু অপেক্ষা করুন… ব্রাউজার অনুমতি চাইলে “Allow” চাপুন।", true);
   const done = ()=>{
     locateBtn.disabled = false;
-    locateBtn.textContent = "আমার অবস্থান";
+    locateBtn.textContent = "📍 আমার অবস্থান";
   };
+  try{ localStorage.setItem("weather-locate-asked", "1"); }catch(e){}
+  if(!navigator.geolocation){
+    await ipFallback("আপনার ব্রাউজারে সঠিক অবস্থান খোঁজার সুবিধা নেই।");
+    done();
+    return;
+  }
+  showLocateMsg("📍 ফোনের Location/GPS অন আছে তো? ব্রাউজার অনুমতি চাইলে “Allow” চাপুন — আমরা নিজেই আপনার জেলা ও থানা বেছে আবহাওয়া দেখাব। একটু অপেক্ষা করুন…", true);
   navigator.geolocation.getCurrentPosition(pos=>{
     done();
-    const la = pos.coords.latitude, lo = pos.coords.longitude;
-    let best = null, bd = 1e9;
-    DISTRICTS.forEach(d=>{
-      const dist = Math.pow(d[2]-la,2) + Math.pow(d[3]-lo,2);
-      if(dist < bd){ bd = dist; best = d; }
-    });
-    if(best){
-      select.value = best[1];
-      showLocateMsg("পাওয়া গেছে! আপনার সবচেয়ে কাছের জেলা " + best[0] + " — ওই জেলার আবহাওয়া দেখানো হচ্ছে।", true);
-      load(best);
+    const near = nearestPlace(pos.coords.latitude, pos.coords.longitude);
+    const place = near.place;
+    if(near.isThana){
+      showLocateMsg("পাওয়া গেছে! আপনি আছেন " + place.bn + " থানা, " + place.districtBn + " জেলায় — ওই এলাকার আবহাওয়া দেখানো হচ্ছে।", true);
     } else {
-      showLocateMsg("অবস্থান পাওয়া গেলেও কাছের জেলা মেলানো যায়নি। উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+      showLocateMsg("পাওয়া গেছে! আপনার সবচেয়ে কাছের জেলা " + place.bn + " — ওই জেলার আবহাওয়া দেখানো হচ্ছে।", true);
     }
-  }, err=>{
-    done();
+    selectPlace(place);
+  }, async err=>{
+    let reason;
     if(err && err.code === 1){
-      showLocateMsg("অবস্থানের অনুমতি বন্ধ আছে, তাই খুঁজে পাওয়া যাচ্ছে না। অনুমতি দিতে ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে Location-এ “Allow” করে আবার চেষ্টা করুন। তাতেও সমস্যা হলে চিন্তা নেই — উপরের তালিকা থেকে নিজের জেলা বেছে নিলেই হবে।");
+      reason = "অবস্থানের অনুমতি বন্ধ আছে। ফোনের Location/GPS অন করুন, তারপর ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে Location-এ “Allow” করে আবার “আমার অবস্থান” চাপুন — তাহলেই আমরা নিজেই আপনার জেলা ও থানা বেছে আবহাওয়া দেখাব।";
     } else if(err && err.code === 3){
-      showLocateMsg("অবস্থান খুঁজতে বেশি সময় লাগছে। ফোনের Location/GPS চালু করে আবার চেষ্টা করুন, অথবা উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+      reason = "সঠিক অবস্থান খুঁজতে বেশি সময় লাগছে। ফোনের Location/GPS অন করে আবার “আমার অবস্থান” চাপুন।";
     } else {
-      showLocateMsg("এই মুহূর্তে অবস্থান পাওয়া যাচ্ছে না। ফোনের Location/GPS চালু আছে কিনা দেখে আবার চেষ্টা করুন, অথবা উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+      reason = "এই মুহূর্তে সঠিক অবস্থান পাওয়া যাচ্ছে না। ফোনের Location/GPS অন আছে কিনা দেখে আবার চেষ্টা করুন।";
     }
+    await ipFallback(reason);
+    done();
   }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
-});
+}
+locateBtn.addEventListener("click", locateMe);
+function showLocateBanner(){
+  locateMsg.innerHTML = "📍 আপনার এলাকার আবহাওয়া দেখতে ফোনের Location/GPS অন করুন, তারপর নিচের বাটনে চাপ দিয়ে “Allow” করুন — আমরা নিজেই আপনার জেলা ও থানা বেছে আবহাওয়া দেখাব।"
+    + '<button class="big-btn" id="locateNow" type="button">📍 আমার অবস্থান দেখাও</button>';
+  locateMsg.className = "locate-msg show ok";
+  document.getElementById("locateNow").addEventListener("click", locateMe);
+}
 function setTheme(kind, isDay){
   document.body.className = kind==="storm" ? "storm"
     : kind==="rain" ? "rainy"
     : (kind==="cloud" || kind==="fog") ? "cloudy"
     : !isDay ? "night" : "";
 }
-async function load(district){
-  const bnName = district[0], enName = district[1], lat = district[2], lon = district[3];
-  markChips(bnName);
-  try{ localStorage.setItem("weather-district", enName); }catch(e){}
+async function load(place){
+  const bnName = place.bn, lat = place.lat, lon = place.lon;
+  markChips(place.districtBn);
+  try{
+    localStorage.setItem("weather-district", place.districtEn);
+    localStorage.setItem("weather-place", JSON.stringify({districtEn: place.districtEn, thanaEn: place.thanaEn}));
+  }catch(e){}
   document.title = bnName + "র আজকের আবহাওয়া | আগামীকালের আবহাওয়া";
   app.innerHTML = '<div class="card"><div class="status"><div class="spinner"></div>' + bnName + 'র আবহাওয়া আনা হচ্ছে…</div></div>';
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon
@@ -292,15 +443,26 @@ async function load(district){
   try{
     const res = await fetch(url);
     if(!res.ok) throw new Error("HTTP " + res.status);
-    render(district, await res.json());
+    render(place, await res.json());
   }catch(err){
     app.innerHTML = '<div class="card"><div class="status">আবহাওয়ার তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।<br>'
       + '<button class="retry" id="retry" type="button">আবার চেষ্টা করুন</button></div></div>';
-    document.getElementById("retry").addEventListener("click", ()=>load(district));
+    document.getElementById("retry").addEventListener("click", ()=>load(place));
   }
 }
-function render(district, data){
-  const bnName = district[0];
+function mascotFor(kind, isDay, temp){
+  if(kind === "storm") return ["😱", "বাবারে! বজ্রঝড়! ঘরে থাকুন!", "shake"];
+  if(kind === "rain") return ["😅☂️", "ছাতা নিন, ভিজে যাবেন!", ""];
+  if(kind === "fog") return ["😶‍🌫️", "কুয়াশায় কিছুই দেখা যাচ্ছে না!", ""];
+  if(kind === "snow" || temp <= 12) return ["🥶", "উফ! কী ঠান্ডা, কাঁপছি!", "shake"];
+  if(temp >= 35) return ["🥵", "গরমে সেদ্ধ হয়ে যাচ্ছি!", ""];
+  if(!isDay) return ["😴", "ঘুম পাচ্ছে… শুভ রাত্রি!", ""];
+  if(kind === "sun") return ["😎", "রোদ ঝলমলে দিন!", ""];
+  if(kind === "partly") return ["🙂", "মোটামুটি ভালোই আবহাওয়া!", ""];
+  return ["🥱", "মেঘলা দিন, ঘুম ঘুম ভাব…", ""];
+}
+function render(place, data){
+  const bnName = place.bn;
   const cur = data.current, hourly = data.hourly, daily = data.daily;
   const c = cond(cur.weather_code), condText = c[0], kind = c[1];
   setTheme(kind, cur.is_day === 1);
@@ -334,15 +496,19 @@ function render(district, data){
       + '<div class="bar"><i style="left:' + left + '%;width:' + width + '%"></i></div>'
       + '<div class="dtemp"><span>' + bnNum(daily.temperature_2m_min[i]) + '°</span> / ' + bnNum(daily.temperature_2m_max[i]) + '°</div></div>';
   });
+  const mascot = mascotFor(kind, cur.is_day === 1, cur.temperature_2m);
+  const mascotHtml = '<div class="mascot ' + mascot[2] + '" aria-hidden="true"><div class="mascot-face">' + mascot[0]
+    + '</div><div class="mascot-cap">' + mascot[1] + '</div></div>';
   app.innerHTML =
     '<section class="card">'
-    + '<div class="place">' + bnName + '</div>'
+    + '<div class="place">' + bnName + (place.thanaEn ? ' থানা, ' + place.districtBn + ' জেলা' : ' জেলা') + '</div>'
     + '<div class="updated">' + fmtDate(cur.time) + ' · ' + fmtTime(cur.time) + ' পর্যন্ত হালনাগাদ</div>'
     + '<div class="now-main"><div class="now-icon">' + icon(kind, cur.is_day===1) + '</div>'
     + '<div><div class="temp">' + bnNum(cur.temperature_2m) + '°C</div>'
     + '<div class="cond">' + condText + '</div>'
     + '<div class="feels">অনুভূত তাপমাত্রা ' + bnNum(cur.apparent_temperature) + '°C · আজ সর্বোচ্চ '
-    + bnNum(daily.temperature_2m_max[0]) + '° / সর্বনিম্ন ' + bnNum(daily.temperature_2m_min[0]) + '°</div></div></div>'
+    + bnNum(daily.temperature_2m_max[0]) + '° / সর্বনিম্ন ' + bnNum(daily.temperature_2m_min[0]) + '°</div></div>'
+    + mascotHtml + '</div>'
     + '<div class="grid">'
     + '<div class="stat"><div class="label">আর্দ্রতা</div><div class="value">' + bnNum(cur.relative_humidity_2m) + '%</div></div>'
     + '<div class="stat"><div class="label">বাতাসের গতি</div><div class="value">' + bnNum(cur.wind_speed_10m) + ' কিমি/ঘণ্টা</div></div>'
@@ -354,14 +520,39 @@ function render(district, data){
     + '<section class="card"><h2>ঘণ্টায় ঘণ্টায় আবহাওয়া (আগামী ২৪ ঘণ্টা)</h2><div class="hourly">' + hourlyHtml + '</div></section>'
     + '<section class="card"><h2>৭ দিনের আবহাওয়ার পূর্বাভাস</h2>' + dailyHtml + '</section>';
 }
-let start = DISTRICTS.find(d=>d[1]==="Bogura");
+let startPlace = districtPlace(districtByEn("Bogura"));
+let firstVisit = true;
 try{
-  const saved = localStorage.getItem("weather-district");
-  const found = DISTRICTS.find(d=>d[1]===saved);
-  if(found) start = found;
+  firstVisit = !localStorage.getItem("weather-locate-asked");
+  const savedPlace = JSON.parse(localStorage.getItem("weather-place") || "null");
+  if(savedPlace && districtByEn(savedPlace.districtEn)){
+    if(savedPlace.thanaEn){
+      const t = (UPAZILAS[savedPlace.districtEn] || []).find(x=>x[1]===savedPlace.thanaEn);
+      if(t) startPlace = thanaPlace(savedPlace.districtEn, t);
+      else startPlace = districtPlace(districtByEn(savedPlace.districtEn));
+    } else {
+      startPlace = districtPlace(districtByEn(savedPlace.districtEn));
+    }
+  } else {
+    const saved = localStorage.getItem("weather-district");
+    const found = districtByEn(saved);
+    if(found) startPlace = districtPlace(found);
+  }
 }catch(e){}
-select.value = start[1];
-load(start);
+select.value = startPlace.districtEn;
+populateThanas(startPlace.districtEn, startPlace.thanaEn);
+load(startPlace);
+// Location অনুমতি আগে থেকে দেওয়া থাকলে নিজে নিজেই জেলা+থানা বেছে নাও;
+// প্রথমবার এলে Location অন করতে বলে বড় বাটন দেখাও।
+(async ()=>{
+  try{
+    if(navigator.permissions && navigator.permissions.query){
+      const status = await navigator.permissions.query({name: "geolocation"});
+      if(status.state === "granted"){ locateMe(); return; }
+    }
+  }catch(e){}
+  if(firstVisit) showLocateBanner();
+})();
 </script>
 </body>
 </html>
