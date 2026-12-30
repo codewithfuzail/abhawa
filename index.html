@@ -39,6 +39,10 @@ header p{color:var(--muted);margin-top:4px;font-size:15px}
 .controls select{flex:1 1 200px;padding:13px 14px;border:none;border-radius:14px;font-size:17px;font-family:inherit;background:rgba(255,255,255,.95);color:#123;outline:none;cursor:pointer}
 .controls button{padding:13px 16px;border:none;border-radius:14px;font-size:15px;font-family:inherit;font-weight:700;background:var(--accent);color:#4a3200;cursor:pointer}
 .controls button:active{transform:scale(.97)}
+.controls button:disabled{opacity:.65;cursor:wait;transform:none}
+.locate-msg{display:none;background:rgba(255,209,102,.18);border:1px solid rgba(255,209,102,.55);color:#fff;border-radius:14px;padding:12px 14px;margin:2px 0 10px;font-size:15px;line-height:1.6}
+.locate-msg.show{display:block}
+.locate-msg.ok{background:rgba(127,212,255,.18);border-color:rgba(127,212,255,.55)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;padding:7px 15px;border-radius:999px;background:var(--card);color:#fff;border:1px solid rgba(255,255,255,.35);font-family:inherit;font-size:15px;cursor:pointer}
@@ -91,6 +95,7 @@ footer a{color:#fff;font-weight:700}
     <select id="district" aria-label="জেলা বেছে নিন"></select>
     <button id="locate" type="button">আমার অবস্থান</button>
   </div>
+  <div class="locate-msg" id="locateMsg" role="status" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
   <main id="app">
     <div class="card"><div class="status"><div class="spinner"></div>আবহাওয়ার তথ্য আনা হচ্ছে…</div></div>
@@ -222,17 +227,50 @@ select.addEventListener("change", ()=>{
   const d = DISTRICTS.find(x=>x[1]===select.value);
   if(d) load(d);
 });
-document.getElementById("locate").addEventListener("click", ()=>{
-  if(!navigator.geolocation){ alert("আপনার ব্রাউজারে অবস্থান পাওয়া যাচ্ছে না। জেলা বেছে নিন।"); return; }
+const locateBtn = document.getElementById("locate");
+const locateMsg = document.getElementById("locateMsg");
+function showLocateMsg(text, ok){
+  locateMsg.textContent = text;
+  locateMsg.className = "locate-msg show" + (ok ? " ok" : "");
+}
+function hideLocateMsg(){ locateMsg.className = "locate-msg"; locateMsg.textContent = ""; }
+locateBtn.addEventListener("click", ()=>{
+  if(!navigator.geolocation){
+    showLocateMsg("দুঃখিত, আপনার ব্রাউজারে অবস্থান খোঁজার সুবিধা নেই। চিন্তা নেই — উপরের তালিকা থেকে নিজের জেলা বেছে নিলেই আবহাওয়া দেখতে পাবেন।");
+    return;
+  }
+  locateBtn.disabled = true;
+  locateBtn.textContent = "অবস্থান খোঁজা হচ্ছে…";
+  showLocateMsg("আপনার অবস্থান খোঁজা হচ্ছে, একটু অপেক্ষা করুন… ব্রাউজার অনুমতি চাইলে “Allow” চাপুন।", true);
+  const done = ()=>{
+    locateBtn.disabled = false;
+    locateBtn.textContent = "আমার অবস্থান";
+  };
   navigator.geolocation.getCurrentPosition(pos=>{
+    done();
     const la = pos.coords.latitude, lo = pos.coords.longitude;
     let best = null, bd = 1e9;
     DISTRICTS.forEach(d=>{
       const dist = Math.pow(d[2]-la,2) + Math.pow(d[3]-lo,2);
       if(dist < bd){ bd = dist; best = d; }
     });
-    if(best){ select.value = best[1]; load(best); }
-  }, ()=>alert("অবস্থান পাওয়া যায়নি। জেলা বেছে নিন।"), {timeout:8000});
+    if(best){
+      select.value = best[1];
+      showLocateMsg("পাওয়া গেছে! আপনার সবচেয়ে কাছের জেলা " + best[0] + " — ওই জেলার আবহাওয়া দেখানো হচ্ছে।", true);
+      load(best);
+    } else {
+      showLocateMsg("অবস্থান পাওয়া গেলেও কাছের জেলা মেলানো যায়নি। উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+    }
+  }, err=>{
+    done();
+    if(err && err.code === 1){
+      showLocateMsg("অবস্থানের অনুমতি বন্ধ আছে, তাই খুঁজে পাওয়া যাচ্ছে না। অনুমতি দিতে ব্রাউজারের ঠিকানার পাশের তালা চিহ্নে চাপ দিয়ে Location-এ “Allow” করে আবার চেষ্টা করুন। তাতেও সমস্যা হলে চিন্তা নেই — উপরের তালিকা থেকে নিজের জেলা বেছে নিলেই হবে।");
+    } else if(err && err.code === 3){
+      showLocateMsg("অবস্থান খুঁজতে বেশি সময় লাগছে। ফোনের Location/GPS চালু করে আবার চেষ্টা করুন, অথবা উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+    } else {
+      showLocateMsg("এই মুহূর্তে অবস্থান পাওয়া যাচ্ছে না। ফোনের Location/GPS চালু আছে কিনা দেখে আবার চেষ্টা করুন, অথবা উপরের তালিকা থেকে নিজের জেলা বেছে নিন।");
+    }
+  }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
 });
 function setTheme(kind, isDay){
   document.body.className = kind==="storm" ? "storm"
