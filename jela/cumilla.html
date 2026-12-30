@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কুমিল্লা জেলার আজকের আবহাওয়া | আগামীকালের আবহাওয়া — কুমিল্লা</title>
+<meta name="description" content="কুমিল্লা জেলার আজকের আবহাওয়া ও আগামীকালের আবহাওয়া: এখনকার তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাসের গতি, আর্দ্রতা আর আগামী ৭ দিনের পূর্বাভাস। Cumilla weather today.">
+<meta name="keywords" content="কুমিল্লা আবহাওয়া, কুমিল্লা জেলার আবহাওয়া, আজকের আবহাওয়া কুমিল্লা, আগামীকালের আবহাওয়া, Cumilla weather">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://codewithfuzail.github.io/abhawa/jela/cumilla.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="bn_BD">
+<meta property="og:url" content="https://codewithfuzail.github.io/abhawa/jela/cumilla.html">
+<meta property="og:title" content="কুমিল্লা জেলার আজকের আবহাওয়া">
+<meta property="og:description" content="কুমিল্লা জেলার আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা আর বৃষ্টির সম্ভাবনা।">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="কুমিল্লা জেলার আজকের আবহাওয়া">
+<meta name="twitter:description" content="কুমিল্লা জেলার আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা আর বৃষ্টির সম্ভাবনা।">
+<meta name="theme-color" content="#1d6fb8">
+<meta name="google-adsense-account" content="ca-pub-9615537759130883">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9615537759130883" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-85SKCMRVV2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-85SKCMRVV2');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"কুমিল্লা জেলার আজকের আবহাওয়া","url":"https://codewithfuzail.github.io/abhawa/jela/cumilla.html","inLanguage":"bn-BD","about":"কুমিল্লা জেলার আবহাওয়ার পূর্বাভাস"}</script>
+<style>body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;margin:0;color:#fff;background:linear-gradient(180deg,#1d6fb8,#3a9ad9 55%,#8fd0f2);min-height:100vh}.wrap{max-width:720px;margin:0 auto;padding:24px 16px 40px;text-align:center}h1{font-size:clamp(24px,6vw,36px)}.temp{font-size:72px;font-weight:800}.card{background:rgba(255,255,255,.16);border-radius:16px;padding:16px;margin:12px 0}a{color:#ffd166;font-weight:700}.days{display:flex;gap:8px;overflow-x:auto;padding:6px}.day{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;min-width:84px}</style>
+</head>
+<body><div class="wrap">
+<h1>কুমিল্লা জেলার আজকের আবহাওয়া</h1>
+<p>কুমিল্লা (Cumilla) জেলার আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা, বৃষ্টির সম্ভাবনা আর ৭ দিনের পূর্বাভাস।</p>
+<div class="card"><div class="temp" id="t">…</div><div id="cond">তথ্য আসছে…</div><p id="det"></p></div>
+<h2>আগামী ৭ দিনের আবহাওয়া</h2><div class="days" id="days"></div>
+<p><a href="../">সব জেলা ও থানার আবহাওয়া দেখুন</a> · <a href="https://codewithfuzail.github.io/mathakhatao-quiz/">মাথা খাটাও কুইজ খেলুন</a></p>
+<p style="opacity:.85;font-size:13px">তথ্য: Open-Meteo</p>
+</div>
+<script>
+const W={0:"পরিষ্কার আকাশ",1:"প্রায় পরিষ্কার",2:"আংশিক মেঘলা",3:"মেঘলা",45:"কুয়াশা",48:"কুয়াশা",51:"হালকা গুঁড়ি বৃষ্টি",53:"গুঁড়ি বৃষ্টি",55:"ঘন গুঁড়ি বৃষ্টি",61:"হালকা বৃষ্টি",63:"বৃষ্টি",65:"ভারী বৃষ্টি",80:"হালকা ঝিরঝির বৃষ্টি",81:"ঝিরঝির বৃষ্টি",82:"প্রবল ঝিরঝির বৃষ্টি",95:"বজ্রঝড়",96:"শিলাবৃষ্টিসহ বজ্রঝড়",99:"শিলাবৃষ্টিসহ বজ্রঝড়"};
+const D="০১২৩৪৫৬৭৮৯",bn=s=>String(s).replace(/[0-9]/g,d=>D[d]);
+fetch("https://api.open-meteo.com/v1/forecast?latitude=23.4607&longitude=91.1809&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDhaka")
+.then(r=>r.json()).then(d=>{
+ const c=d.current;
+ document.getElementById("t").textContent=bn(Math.round(c.temperature_2m))+"°C";
+ document.getElementById("cond").textContent=W[c.weather_code]||"আবহাওয়া";
+ document.getElementById("det").textContent="অনুভূত তাপমাত্রা "+bn(Math.round(c.apparent_temperature))+"°C · আর্দ্রতা "+bn(c.relative_humidity_2m)+"% · বাতাসের গতি "+bn(Math.round(c.wind_speed_10m))+" কিমি/ঘণ্টা";
+ const names=["আজ","আগামীকাল"];
+ document.getElementById("days").innerHTML=d.daily.time.map((t,i)=>'<div class="day"><b>'+(names[i]||bn(t.slice(8,10))+"/"+bn(t.slice(5,7)))+'</b><br>'+(W[d.daily.weather_code[i]]||"")+'<br>'+bn(Math.round(d.daily.temperature_2m_max[i]))+"° / "+bn(Math.round(d.daily.temperature_2m_min[i]))+"°<br>বৃষ্টি "+bn(d.daily.precipitation_probability_max[i]??0)+"%</div>").join("");
+}).catch(()=>{document.getElementById("cond").textContent="তথ্য আনা যায়নি, আবার চেষ্টা করুন।";});
+</script>
+</body></html>
