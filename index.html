@@ -108,6 +108,25 @@ h2{font-size:20px;font-weight:800;margin:4px 2px 12px}
 .retry{margin-top:14px;padding:11px 22px;border:none;border-radius:12px;background:var(--accent);color:#4a3200;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:14px;line-height:1.9;padding-top:8px}
 footer a{color:#fff;font-weight:700}
+
+.alert{border-radius:18px;padding:16px 18px;margin-bottom:16px;font-size:17px;line-height:1.65;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.alert.warn{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;border:2px solid #fecaca}
+.alert.notice{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff7e6;border:2px solid #fde68a}
+.alert .alert-title{font-size:20px;font-weight:800;display:block;margin-bottom:2px}
+.hour.wet{background:rgba(56,132,196,.55);outline:2px solid #7fd4ff}
+.hour .hr{font-weight:800;font-size:14px;color:#dff2ff}
+.rainbar{height:44px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 2px}
+.rainbar i{display:block;width:16px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#bfe3ff,#38bdf8);min-height:3px}
+.week-summary{background:rgba(255,209,102,.18);border:1px solid rgba(255,209,102,.55);border-radius:14px;padding:13px 15px;margin-bottom:8px;font-size:16.5px;line-height:1.65;font-weight:600}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}
+.share-btn{flex:1 1 150px;text-align:center;padding:15px 12px;border-radius:16px;color:#fff!important;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.share-btn:active{transform:scale(.97)}
+.share-wa{background:#1faa55}
+.share-fb{background:#1877f2}
+.quiz-cta{display:block;text-decoration:none;color:#fff!important;background:linear-gradient(135deg,#7c3aed,#db2777);border:2px solid rgba(255,255,255,.5);border-radius:22px;padding:22px 20px;margin-bottom:16px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.quiz-cta .quiz-title{font-size:clamp(22px,5.5vw,30px);font-weight:800;display:block}
+.quiz-cta .quiz-sub{font-size:16px;color:#ffe4f1;display:block;margin-top:5px;line-height:1.6}
+.quiz-cta .quiz-go{display:inline-block;margin-top:12px;background:#fff;color:#a21caf;font-weight:800;font-size:17px;padding:11px 26px;border-radius:999px}
 @media(max-width:560px){.day .dcond{display:none}.now-icon svg{width:76px;height:76px}}
 </style>
 </head>
@@ -483,10 +502,11 @@ function render(place, data){
   for(let i=hi; i<Math.min(hi+24, hourly.time.length); i++){
     const k = cond(hourly.weather_code[i])[1];
     const rp = hourly.precipitation_probability[i];
-    hourlyHtml += '<div class="hour"><div class="t">' + (i===hi ? "এখন" : fmtHour(hourly.time[i])) + '</div>'
+    hourlyHtml += '<div class="hour' + (rp!=null && rp>=50 ? ' wet' : '') + '"><div class="t">' + (i===hi ? "এখন" : fmtHour(hourly.time[i])) + '</div>'
       + icon(k, hourly.is_day[i]===1)
       + '<div class="ht">' + bnNum(hourly.temperature_2m[i]) + '°</div>'
-      + '<div class="hr">বৃষ্টি ' + (rp==null ? "—" : bnNum(rp) + "%") + '</div></div>';
+      + '<div class="rainbar"><i style="height:' + (rp==null ? 3 : Math.max(3, Math.round(rp*0.44))) + 'px"></i></div>'
+      + '<div class="hr">💧 ' + (rp==null ? "—" : bnNum(rp) + "%") + '</div></div>';
   }
   const weekMin = Math.min.apply(null, daily.temperature_2m_min);
   const weekMax = Math.max.apply(null, daily.temperature_2m_max);
@@ -506,10 +526,56 @@ function render(place, data){
       + '<div class="bar"><i style="left:' + left + '%;width:' + width + '%"></i></div>'
       + '<div class="dtemp"><span>' + bnNum(daily.temperature_2m_min[i]) + '°</span> / ' + bnNum(daily.temperature_2m_max[i]) + '°</div></div>';
   });
+  // বৃষ্টির সতর্কতা: আগামী ২৪ ঘণ্টা
+  let maxProb = -1, maxProbAt = null, stormAt = null, heavyAt = null;
+  for(let i=hi; i<Math.min(hi+24, hourly.time.length); i++){
+    const rp = hourly.precipitation_probability[i];
+    if(rp!=null && rp>maxProb){ maxProb = rp; maxProbAt = hourly.time[i]; }
+    const code = hourly.weather_code[i];
+    if(!stormAt && code>=95) stormAt = hourly.time[i];
+    if(!heavyAt && (code===65 || code===82)) heavyAt = hourly.time[i];
+  }
+  let alertHtml = "";
+  if(stormAt || heavyAt || maxProb>=60){
+    const what = stormAt ? "বজ্রঝড়" : (heavyAt ? "ভারী বৃষ্টি" : "বৃষ্টি");
+    const when = fmtTime(stormAt || heavyAt || maxProbAt);
+    alertHtml = '<div class="alert warn" role="alert"><span class="alert-title">⚠️ ' + what + 'য়ের সতর্কতা!</span>'
+      + bnName + ' এলাকায় আগামী ২৪ ঘণ্টায় ' + what + ' হতে পারে (সম্ভাব্য সময়: ' + when + ' নাগাদ'
+      + (maxProb>=0 ? ', বৃষ্টির সম্ভাবনা সর্বোচ্চ ' + bnNum(maxProb) + '%' : '') + ')। ছাতা সঙ্গে রাখুন, বজ্রপাতের সময় খোলা জায়গা এড়িয়ে চলুন।</div>';
+  } else if(maxProb>=30){
+    alertHtml = '<div class="alert notice" role="alert"><span class="alert-title">🌦️ বৃষ্টি হতে পারে</span>'
+      + bnName + ' এলাকায় আগামী ২৪ ঘণ্টায় বৃষ্টির সম্ভাবনা সর্বোচ্চ ' + bnNum(maxProb) + '% (' + fmtTime(maxProbAt) + ' নাগাদ)। বের হলে ছাতা নেওয়া ভালো।</div>';
+  }
+  // সাপ্তাহিক সারাংশ
+  const rainDays = [], sunnyDays = [];
+  daily.time.forEach((t,i)=>{
+    const dk = cond(daily.weather_code[i])[1];
+    const rp = daily.precipitation_probability_max[i];
+    const p = parseLocal(t);
+    const name = i===0 ? "আজ" : i===1 ? "আগামীকাল" : DAYS[p.dow];
+    if(dk==="rain" || dk==="storm" || (rp!=null && rp>=50)) rainDays.push(name);
+    else if(dk==="sun" || dk==="partly") sunnyDays.push(name);
+  });
+  let weekSummary;
+  if(rainDays.length) weekSummary = "🌧️ এই সপ্তাহে " + rainDays.join(", ") + " বৃষ্টির সম্ভাবনা বেশি" + (sunnyDays.length ? ", আর " + sunnyDays.join(", ") + " রোদ থাকতে পারে।" : "।");
+  else weekSummary = "☀️ এই সপ্তাহে বৃষ্টির সম্ভাবনা কম, বেশিরভাগ দিন রোদ বা মেঘলা থাকবে।";
+  weekSummary += " তাপমাত্রা সর্বোচ্চ " + bnNum(weekMax) + "° / সর্বনিম্ন " + bnNum(weekMin) + "°।";
+  // Share + quiz
+  const shareText = "🌦️ " + bnName + " এলাকার আজকের আবহাওয়া: " + bnNum(cur.temperature_2m) + "°C, " + condText
+    + (maxProb>=0 ? ", বৃষ্টির সম্ভাবনা সর্বোচ্চ " + bnNum(maxProb) + "%" : "")
+    + "। নিজের থানার আবহাওয়া দেখুন: https://codewithfuzail.github.io/abhawa/";
+  const shareHtml = '<section class="card"><h2>📤 আবহাওয়ার খবর share করুন</h2><div class="share-row">'
+    + '<a class="share-btn share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">WhatsApp-এ পাঠান</a>'
+    + '<a class="share-btn share-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent("https://codewithfuzail.github.io/abhawa/") + '&quote=' + encodeURIComponent(shareText) + '">Facebook-এ share করুন</a>'
+    + '</div></section>';
+  const quizHtml = '<a class="quiz-cta" href="https://codewithfuzail.github.io/mathakhatao-quiz/">'
+    + '<span class="quiz-title">🧠 মাথা খাটাও কুইজ খেলুন!</span>'
+    + '<span class="quiz-sub">২০৩২টা বাংলা ধাঁধা, NSI ও দুদক প্রস্তুতির প্রশ্ন — প্রতিটা প্রশ্নে মাত্র ১৫ সেকেন্ড, সম্পূর্ণ ফ্রি!</span>'
+    + '<span class="quiz-go">এখনই খেলুন ▶</span></a>';
   const mascot = mascotFor(kind, cur.is_day === 1, cur.temperature_2m);
   const mascotHtml = '<div class="mascot ' + mascot[2] + '" aria-hidden="true"><div class="mascot-face">' + mascot[0]
     + '</div><div class="mascot-cap">' + mascot[1] + '</div></div>';
-  app.innerHTML =
+  app.innerHTML = alertHtml +
     '<section class="card">'
     + '<div class="place">' + bnName + (place.thanaEn ? ' থানা, ' + place.districtBn + ' জেলা' : ' জেলা') + '</div>'
     + '<div class="updated">' + fmtDate(cur.time) + ' · ' + fmtTime(cur.time) + ' পর্যন্ত হালনাগাদ</div>'
@@ -527,8 +593,9 @@ function render(place, data){
     + '<div class="stat"><div class="label">সূর্যোদয়</div><div class="value">' + fmtTime(daily.sunrise[0]) + '</div></div>'
     + '<div class="stat"><div class="label">সূর্যাস্ত</div><div class="value">' + fmtTime(daily.sunset[0]) + '</div></div>'
     + '</div></section>'
-    + '<section class="card"><h2>ঘণ্টায় ঘণ্টায় আবহাওয়া (আগামী ২৪ ঘণ্টা)</h2><div class="hourly">' + hourlyHtml + '</div></section>'
-    + '<section class="card"><h2>৭ দিনের আবহাওয়ার পূর্বাভাস</h2>' + dailyHtml + '</section>';
+    + '<section class="card"><h2>ঘণ্টায় ঘণ্টায় আবহাওয়া ও বৃষ্টির সম্ভাবনা (আগামী ২৪ ঘণ্টা)</h2><div class="hourly">' + hourlyHtml + '</div></section>'
+    + '<section class="card"><h2>৭ দিনের আবহাওয়ার পূর্বাভাস</h2><div class="week-summary">' + weekSummary + '</div>' + dailyHtml + '</section>'
+    + quizHtml + shareHtml;
 }
 let startPlace = districtPlace(districtByEn("Bogura"));
 let firstVisit = true;
