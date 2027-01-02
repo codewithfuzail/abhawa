@@ -4,14 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>আজকের আবহাওয়া | আগামীকালের আবহাওয়া — ৬৪ জেলা ও ৪৯৭ থানা</title>
-<meta name="description" content="আজকের আবহাওয়া ও আগামীকালের আবহাওয়া জানুন বাংলাদেশের ৬৪ জেলা ও ৪৯৭ থানা/উপজেলার জন্য। তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাসের গতি, ঘণ্টায় ঘণ্টায় ও ৭ দিনের আবহাওয়ার পূর্বাভাস।">
+<meta name="description" content="আজকের আবহাওয়া ও আগামীকালের আবহাওয়া জানুন বাংলাদেশের ৬৪ জেলা ও ৪৯৭ থানা/উপজেলার জন্য। তাপমাত্রা, বৃষ্টির সম্ভাবনা, বাতাসের গতি ও বাতাসের মান (AQI), ঘণ্টায় ঘণ্টায় ও ৭ দিনের আবহাওয়ার পূর্বাভাস।">
 <meta name="keywords" content="আজকের আবহাওয়া, আগামীকালের আবহাওয়া, আবহাওয়া, বাংলাদেশ আবহাওয়া, ঢাকার আবহাওয়া, বগুড়ার আবহাওয়া, চট্টগ্রামের আবহাওয়া, সিলেটের আবহাওয়া, খুলনার আবহাওয়া, রাজশাহীর আবহাওয়া, weather, weather today, বৃষ্টি হবে কি, তাপমাত্রা">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="bn_BD">
 <meta property="og:title" content="আজকের আবহাওয়া | বাংলাদেশের ৬৪ জেলার আবহাওয়া">
 <meta property="og:description" content="আজ ও আগামীকালের আবহাওয়া, তাপমাত্রা, বৃষ্টির সম্ভাবনা আর ৭ দিনের পূর্বাভাস — সব জেলার জন্য।">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://codewithfuzail.github.io/abhawa/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="আজকের আবহাওয়া — ৬৪ জেলা ও ৪৯৭ থানা">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codewithfuzail.github.io/abhawa/og-image.png">
 <link rel="canonical" href="https://codewithfuzail.github.io/abhawa/">
 <meta property="og:url" content="https://codewithfuzail.github.io/abhawa/">
 <meta name="twitter:title" content="আজকের আবহাওয়া | আগামীকালের আবহাওয়া — ৬৪ জেলা ও ৪৯৭ থানা">
@@ -469,10 +474,14 @@ async function load(place){
     + "&hourly=temperature_2m,precipitation_probability,weather_code,is_day"
     + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max"
     + "&timezone=Asia%2FDhaka&forecast_days=7";
+  const aqiUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + lat + "&longitude=" + lon
+    + "&current=us_aqi,pm2_5&timezone=Asia%2FDhaka";
   try{
-    const res = await fetch(url);
+    const [res, aqiRes] = await Promise.all([fetch(url), fetch(aqiUrl).catch(()=>null)]);
     if(!res.ok) throw new Error("HTTP " + res.status);
-    render(place, await res.json());
+    let aqi = null;
+    try{ if(aqiRes && aqiRes.ok){ const aj = await aqiRes.json(); if(aj.current && aj.current.us_aqi != null) aqi = aj.current; } }catch(e){}
+    render(place, await res.json(), aqi);
   }catch(err){
     app.innerHTML = '<div class="card"><div class="status">আবহাওয়ার তথ্য আনা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।<br>'
       + '<button class="retry" id="retry" type="button">আবার চেষ্টা করুন</button></div></div>';
@@ -490,7 +499,7 @@ function mascotFor(kind, isDay, temp){
   if(kind === "partly") return ["🙂", "মোটামুটি ভালোই আবহাওয়া!", ""];
   return ["🥱", "মেঘলা দিন, ঘুম ঘুম ভাব…", ""];
 }
-function render(place, data){
+function render(place, data, aqi){
   const bnName = place.bn;
   const cur = data.current, hourly = data.hourly, daily = data.daily;
   const c = cond(cur.weather_code), condText = c[0], kind = c[1];
@@ -560,9 +569,19 @@ function render(place, data){
   if(rainDays.length) weekSummary = "🌧️ এই সপ্তাহে " + rainDays.join(", ") + " বৃষ্টির সম্ভাবনা বেশি" + (sunnyDays.length ? ", আর " + sunnyDays.join(", ") + " রোদ থাকতে পারে।" : "।");
   else weekSummary = "☀️ এই সপ্তাহে বৃষ্টির সম্ভাবনা কম, বেশিরভাগ দিন রোদ বা মেঘলা থাকবে।";
   weekSummary += " তাপমাত্রা সর্বোচ্চ " + bnNum(weekMax) + "° / সর্বনিম্ন " + bnNum(weekMin) + "°।";
+  // বাতাসের মান (AQI)
+  let aqiHtml = "", aqiAlert = "";
+  if(aqi && aqi.us_aqi != null){
+    const v = Math.round(aqi.us_aqi);
+    const cat = v<=50 ? ["ভালো","#2e7d32"] : v<=100 ? ["মোটামুটি","#f9a825"] : v<=150 ? ["সংবেদনশীলদের জন্য খারাপ","#ef6c00"] : v<=200 ? ["খারাপ","#c62828"] : v<=300 ? ["খুব খারাপ","#6a1b9a"] : ["বিপজ্জনক","#4e342e"];
+    aqiHtml = '<div class="stat"><div class="label">বাতাসের মান (AQI)</div><div class="value" style="color:' + cat[1] + '">' + bnNum(v) + ' · ' + cat[0] + '</div></div>';
+    if(v>=151) aqiAlert = '<div class="alert warn" role="alert"><span class="alert-title">😷 বাতাসের মান খারাপ (AQI ' + bnNum(v) + ')</span>'
+      + bnName + ' এলাকায় বাতাস দূষিত। বাইরে গেলে মাস্ক পরুন, শিশু ও বয়স্কদের বাইরে কম থাকা ভালো।</div>';
+  }
   // Share + quiz
   const shareText = "🌦️ " + bnName + " এলাকার আজকের আবহাওয়া: " + bnNum(cur.temperature_2m) + "°C, " + condText
     + (maxProb>=0 ? ", বৃষ্টির সম্ভাবনা সর্বোচ্চ " + bnNum(maxProb) + "%" : "")
+    + (aqi && aqi.us_aqi != null ? ", বাতাসের মান AQI " + bnNum(Math.round(aqi.us_aqi)) : "")
     + "। নিজের থানার আবহাওয়া দেখুন: https://codewithfuzail.github.io/abhawa/";
   const shareHtml = '<section class="card"><h2>📤 আবহাওয়ার খবর share করুন</h2><div class="share-row">'
     + '<a class="share-btn share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText) + '">WhatsApp-এ পাঠান</a>'
@@ -575,7 +594,7 @@ function render(place, data){
   const mascot = mascotFor(kind, cur.is_day === 1, cur.temperature_2m);
   const mascotHtml = '<div class="mascot ' + mascot[2] + '" aria-hidden="true"><div class="mascot-face">' + mascot[0]
     + '</div><div class="mascot-cap">' + mascot[1] + '</div></div>';
-  app.innerHTML = alertHtml +
+  app.innerHTML = aqiAlert + alertHtml +
     '<section class="card">'
     + '<div class="place">' + bnName + (place.thanaEn ? ' থানা, ' + place.districtBn + ' জেলা' : ' জেলা') + '</div>'
     + '<div class="updated">' + fmtDate(cur.time) + ' · ' + fmtTime(cur.time) + ' পর্যন্ত হালনাগাদ</div>'
@@ -588,6 +607,7 @@ function render(place, data){
     + '<div class="grid">'
     + '<div class="stat"><div class="label">আর্দ্রতা</div><div class="value">' + bnNum(cur.relative_humidity_2m) + '%</div></div>'
     + '<div class="stat"><div class="label">বাতাসের গতি</div><div class="value">' + bnNum(cur.wind_speed_10m) + ' কিমি/ঘণ্টা</div></div>'
+    + aqiHtml
     + '<div class="stat"><div class="label">বৃষ্টির সম্ভাবনা</div><div class="value">' + (rainNow==null ? "—" : bnNum(rainNow)+"%") + '</div></div>'
     + '<div class="stat"><div class="label">বৃষ্টিপাত (এখন)</div><div class="value">' + bnNum(cur.precipitation,1) + ' মিমি</div></div>'
     + '<div class="stat"><div class="label">সূর্যোদয়</div><div class="value">' + fmtTime(daily.sunrise[0]) + '</div></div>'
